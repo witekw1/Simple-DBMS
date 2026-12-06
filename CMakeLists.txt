@@ -15,21 +15,21 @@ FetchContent_Declare(
 FetchContent_Declare(
         json
         GIT_REPOSITORY git@github.com:nlohmann/json.git
-        GIT_TAG v3.11.2
+        GIT_TAG v3.12.0
 )
 
 FetchContent_MakeAvailable(tlx json)
 
 add_executable(SDBMS
-        main.cpp
-        parser.cpp
-        parser.h
-        database.cpp
-        database.h
-        where.cpp
-        where.h
+        src/main.cpp
+        src/parser.cpp
+        src/database.cpp
+        src/where.cpp
 )
 
+target_include_directories(SDBMS PUBLIC
+        include
+)
 
 target_link_libraries(SDBMS PRIVATE
         nlohmann_json::nlohmann_json
